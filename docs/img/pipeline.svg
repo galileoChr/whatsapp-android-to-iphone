@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="470" rx="16" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2328">How wa2ios moves your history</text>
+  <text x="480" y="56" text-anchor="middle" font-size="13" fill="#57606a">Everything happens on your Mac. Inputs are only read; the result is a brand-new backup folder.</text>
+
+  <!-- Android -->
+  <rect x="24" y="86" width="230" height="128" rx="12" fill="#eafbf1" stroke="#1f883d" stroke-width="1.5"/>
+  <text x="40" y="112" font-size="14" font-weight="700" fill="#1a7f37">Android phone</text>
+  <text x="40" y="136" font-size="12.5" fill="#1f2328">msgstore.db.crypt15</text>
+  <text x="40" y="153" font-size="11.5" fill="#57606a">decrypted with your 64-digit key</text>
+  <text x="40" y="178" font-size="12.5" fill="#1f2328">Media/</text>
+  <text x="40" y="195" font-size="11.5" fill="#57606a">photos · videos · voice notes · docs</text>
+
+  <!-- Backup A -->
+  <rect x="24" y="232" width="230" height="104" rx="12" fill="#eef5ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="40" y="258" font-size="14" font-weight="700" fill="#0550ae">iPhone backup A · base</text>
+  <text x="40" y="280" font-size="11.5" fill="#57606a">taken while the iPhone is still a</text>
+  <text x="40" y="296" font-size="11.5" fill="#57606a">LINKED device: ~all history, already</text>
+  <text x="40" y="312" font-size="11.5" fill="#57606a">in WhatsApp's own iPhone format</text>
+
+  <!-- Backup B -->
+  <rect x="24" y="354" width="230" height="92" rx="12" fill="#eef5ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="40" y="380" font-size="14" font-weight="700" fill="#0550ae">iPhone backup B · target</text>
+  <text x="40" y="402" font-size="11.5" fill="#57606a">taken after WhatsApp became MAIN</text>
+  <text x="40" y="418" font-size="11.5" fill="#57606a">on the iPhone (new account state +</text>
+  <text x="40" y="434" font-size="11.5" fill="#57606a">anything received since the switch)</text>
+
+  <!-- migrate -->
+  <rect x="318" y="118" width="324" height="300" rx="14" fill="#fbefff" stroke="#8250df" stroke-width="1.8"/>
+  <text x="480" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#6639ba">python -m wa2ios migrate</text>
+  <g font-size="12.5" fill="#1f2328">
+    <text x="338" y="182">① start from backup A's chat database</text>
+    <text x="338" y="210">② add messages only Android has</text>
+    <text x="338" y="238">③ attach Android media to bubbles</text>
+    <text x="358" y="254" font-size="11.5" fill="#57606a">that have no file on the iPhone</text>
+    <text x="338" y="282">④ add messages that arrived after A</text>
+    <text x="338" y="310">⑤ copy A's media into backup B</text>
+    <text x="338" y="338">⑥ drop -wal / -shm journal entries</text>
+    <text x="338" y="366">⑦ re-encrypt, then decrypt every</text>
+    <text x="358" y="382" font-size="11.5" fill="#57606a">written file again to verify it</text>
+  </g>
+
+  <!-- Backup C -->
+  <rect x="704" y="150" width="232" height="96" rx="12" fill="#fff8e6" stroke="#bf8700" stroke-width="1.5"/>
+  <text x="720" y="176" font-size="14" font-weight="700" fill="#9a6700">Backup C · new folder</text>
+  <text x="720" y="198" font-size="11.5" fill="#57606a">backup B + merged chat database</text>
+  <text x="720" y="214" font-size="11.5" fill="#57606a">+ all media, verified file-by-file</text>
+  <text x="720" y="230" font-size="11.5" fill="#57606a">(A and B are never modified)</text>
+
+  <!-- iPhone result -->
+  <rect x="704" y="300" width="232" height="96" rx="12" fill="#eef5ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="720" y="326" font-size="14" font-weight="700" fill="#0550ae">iPhone</text>
+  <text x="720" y="348" font-size="11.5" fill="#57606a">WhatsApp as the MAIN device,</text>
+  <text x="720" y="364" font-size="11.5" fill="#57606a">with the full history and media</text>
+
+  <!-- arrows -->
+  <g stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+    <path d="M254,150 C290,150 290,200 316,200"/>
+    <path d="M254,284 L316,268"/>
+    <path d="M254,400 C290,400 290,330 316,330"/>
+    <path d="M642,240 C672,240 672,198 702,198"/>
+    <path d="M820,246 L820,298"/>
+  </g>
+  <rect x="832" y="258" width="104" height="30" rx="6" fill="#ffffff"/>
+  <text x="836" y="270" font-size="11" font-weight="700" fill="#1f2328">clean restore</text>
+  <text x="836" y="284" font-size="10.5" fill="#57606a">wa2ios restore</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="360" rx="16" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2328">The trap: WhatsApp's two hidden "journal" files</text>
+  <text x="480" y="56" text-anchor="middle" font-size="13" fill="#57606a">ChatStorage.sqlite has two helpers, -wal (recent changes) and -shm (an index). iPhone backups never include them.</text>
+
+  <!-- panel template: x offsets 24, 336, 648 -->
+  <g>
+    <rect x="24" y="80" width="288" height="256" rx="12" fill="#fff1f0" stroke="#cf222e" stroke-width="1.5"/>
+    <text x="40" y="106" font-size="14" font-weight="700" fill="#a40e26">✗ Restore that keeps old files</text>
+    <rect x="44" y="122" width="248" height="34" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="56" y="144" font-size="12" fill="#1f2328">ChatStorage.sqlite  ← your full history</text>
+    <rect x="44" y="164" width="248" height="34" rx="6" fill="#ffebe9" stroke="#cf222e"/>
+    <text x="56" y="186" font-size="12" fill="#a40e26">-wal / -shm  ← left over from the OLD db</text>
+    <text x="40" y="226" font-size="12" fill="#1f2328">WhatsApp replays the old journal</text>
+    <text x="40" y="244" font-size="12" fill="#1f2328">on top of the new database.</text>
+    <text x="40" y="276" font-size="12" font-weight="700" fill="#a40e26">"WhatsApp seems to be having</text>
+    <text x="40" y="294" font-size="12" font-weight="700" fill="#a40e26">trouble reading your chat history"</text>
+  </g>
+  <g>
+    <rect x="336" y="80" width="288" height="256" rx="12" fill="#fff8e6" stroke="#bf8700" stroke-width="1.5"/>
+    <text x="352" y="106" font-size="14" font-weight="700" fill="#9a6700">✗ Shipping empty journal files</text>
+    <rect x="356" y="122" width="248" height="34" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="368" y="144" font-size="12" fill="#1f2328">ChatStorage.sqlite  ← your full history</text>
+    <rect x="356" y="164" width="248" height="34" rx="6" fill="#fff1c2" stroke="#bf8700"/>
+    <text x="368" y="186" font-size="12" fill="#9a6700">-wal / -shm  ← empty, written by restore</text>
+    <text x="352" y="226" font-size="12" fill="#1f2328">History shows up! But the restored</text>
+    <text x="352" y="244" font-size="12" fill="#1f2328">-shm can't be memory-mapped, so the</text>
+    <text x="352" y="262" font-size="12" fill="#1f2328">first save (e.g. opening a chat) …</text>
+    <text x="352" y="294" font-size="12" font-weight="700" fill="#9a6700">crashes: SIGBUS "FS pagein error 22"</text>
+  </g>
+  <g>
+    <rect x="648" y="80" width="288" height="256" rx="12" fill="#eafbf1" stroke="#1f883d" stroke-width="1.5"/>
+    <text x="664" y="106" font-size="14" font-weight="700" fill="#1a7f37">✓ No journal files + clean restore</text>
+    <rect x="668" y="122" width="248" height="34" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="680" y="144" font-size="12" fill="#1f2328">ChatStorage.sqlite  ← your full history</text>
+    <rect x="668" y="164" width="248" height="34" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="5 4"/>
+    <text x="680" y="186" font-size="12" fill="#57606a">no -wal / -shm on the phone at all</text>
+    <text x="664" y="226" font-size="12" fill="#1f2328">restore --remove deletes leftovers</text>
+    <text x="664" y="244" font-size="12" fill="#1f2328">(like Finder's Restore Backup), so</text>
+    <text x="664" y="262" font-size="12" fill="#1f2328">WhatsApp creates fresh, normal ones.</text>
+    <text x="664" y="294" font-size="12" font-weight="700" fill="#1a7f37">Opens, scrolls, saves: stable.</text>
+  </g>
+</svg>

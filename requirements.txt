@@ -1,0 +1,4 @@
+pymobiledevice3>=11
+iphone_backup_decrypt>=0.12
+wa-crypt-tools>=0.1
+pycryptodome>=3.20

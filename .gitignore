@@ -1,0 +1,20 @@
+# Never commit personal data or secrets
+*.txt
+!requirements.txt
+*.db
+*.sqlite
+*.sqlite-*
+*.crypt*
+*.key
+*.vcf
+*.ips
+backups/
+work/
+*.work/
+Media/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
