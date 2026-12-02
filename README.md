@@ -10,14 +10,9 @@ WhatsApp's official Android → iPhone transfer only works while setting up a *b
 
 ## What you get
 
-From the author's migration (rounded):
+All of your WhatsApp history that's still on the Android phone ends up in WhatsApp on the iPhone: one-to-one and group chats, group senders, replies, reactions, photos, videos, voice notes and documents. How much that is depends entirely on your own history.
 
-| | |
-|---|---|
-| Messages in WhatsApp on the iPhone afterwards | **~20,000**, back to the first Android message |
-| Photos / videos / voice notes / docs attached | **~3,000** (only media already deleted from the Android phone were missing) |
-| Chats & groups | all, including group senders, replies and reactions already on the iPhone |
-| Time, start to finish | **about 1–2 hours**, mostly backups and the restore |
+*For example:* in the migration this tool was built and tested on, about 20,000 messages and 3,000 photos, videos and voice notes went across. The only media missing afterwards were files that had already been deleted from the Android phone. The whole process took about two hours, mostly backups and the restore.
 
 **Not transferred:** call history, view-once media, polls/events, Meta AI chats, status updates, and media files you'd already deleted on Android. Those still appear as a blurred preview if WhatsApp had one.
 
@@ -27,7 +22,7 @@ When an iPhone is a **linked device** of your Android WhatsApp, WhatsApp syncs y
 
 ## What you need
 
-- A **Mac** (Apple silicon or Intel) with [Homebrew](https://brew.sh) and Python 3.11+
+- A **Mac** (Apple silicon or Intel) with [Homebrew](https://brew.sh) and Python 3.11+. *For now a Mac is required; see the FAQ about Windows/Linux.*
 - USB cables for **both** phones
 - WhatsApp working on the **Android** phone (it's your main device until the switch)
 - The **iPhone** already set up, with enough free space. The restore temporarily needs roughly as much free space as the backup's size (≈30 GB on a typical phone). You can free it by *offloading* apps, which is safe and temporary.
